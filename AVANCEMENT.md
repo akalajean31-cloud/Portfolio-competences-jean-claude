@@ -70,3 +70,63 @@ arborescence, schéma relationnel personnalisé, adaptation au BUT SD VCOD.
 ### Prochaines étapes
 - Table PREUVE séparée, reliée aux apprentissages critiques
 - Adapter la visualisation à mon portfolio (bulles, curseur par semestre)
+
+## Semaine 43 (21/10)
+### Réalisé
+- README complété : analyse des besoins (recruteurs, écoles d'ingénieurs),
+  fonctionnalités (navigation, visualisation, connexion) et arborescence du site
+- Schéma relationnel personnalisé à partir de l'exemple fourni : ajout de
+  PROJET, NIVEAU_SEMESTRE, TECHNOLOGIE, PARCOURS et ADMIN
+- Ajout de PROJET_COMPETENCE pour relier aussi les projets personnels
+- Adaptation au BUT SD parcours VCOD (compétences C1 à C4, type de projet SAE)
+- Diagramme du schéma en Mermaid dans bdd/SCHEMA.md
+
+### Choix de conception
+- Le niveau est stocké par semestre (NIVEAU_SEMESTRE) pour montrer ma
+  progression, et pas seulement un niveau fixe.
+- Le site est lui-même un outil décisionnel : il illustre la compétence C4.
+
+### Difficultés rencontrées
+- Les projets personnels ne valident pas d'apprentissage critique : il a
+  fallu une table de liaison directe avec les compétences.
+
+## Semaine 48 (24/11)
+### Réalisé
+- Cours sur l'architecture client / serveur / base de données
+- Script init.db.sql rejouable (CREATE TABLE IF NOT EXISTS, ON CONFLICT)
+- Serveur Node.js + Express avec routes API propres à mon projet :
+  /api/competences, /api/progression, /api/technologies, /api/frise,
+  /api/projet/:id, /api/etape/:id
+- Page client : bulles de niveau avec curseur de semestre, courbe de
+  progression, bilan, frise des projets et du parcours, graphique des outils
+
+### Choix de conception
+- Je n'ai pas repris les visualisations du cours (heures par compétence) :
+  je les ai remplacées par des vues adaptées à mon portfolio (progression,
+  frise, outils), toutes liées entre elles.
+
+### Difficultés rencontrées
+- Mon schéma v1 avait deux tables isolées (PARCOURS, ADMIN), ce que le cours
+  interdit : schéma corrigé (voir semaine 49).
+
+## Semaine 49 (02/12)
+### Réalisé
+- Installation de PostgreSQL et pgAdmin sur mon ordinateur personnel
+- Création des tables dans le SGBD à partir de mon schéma, dans l'ordre
+  imposé par les clés étrangères
+- Schéma v2 : ADMIN devient ETUDIANT (toutes les tables sont reliées),
+  PROJET_AC devient PREUVE
+- Intégration des données officielles fournies par l'enseignante
+  (compétences, années, 54 apprentissages critiques, activités), adaptées à
+  mon schéma : les AC sont reliés à leur compétence grâce à leur code
+
+### Difficultés rencontrées
+- Le script de l'enseignante ne reliait pas les AC aux compétences :
+  compétence et niveau calculés à partir du code de l'AC (SUBSTRING).
+- Les tables du script de l'enseignante et les miennes ont les mêmes noms :
+  il ne faut pas exécuter les deux dans la même base.
+
+### Prochaines étapes
+- Remplacer les données d'exemple par mes vrais projets, niveaux et parcours
+- Ajouter mes captures comme preuves
+- Page de connexion et espace administrateur
