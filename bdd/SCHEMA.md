@@ -1,3 +1,12 @@
+## Évolution du schéma (v1 → v2)
+- Toutes les tables doivent être reliées (règle du cours) : ADMIN devient
+  ETUDIANT, à laquelle PROJET et PARCOURS sont maintenant reliés.
+- PROJET_AC devient PREUVE : une preuve (image, texte) relie un apprentissage
+  critique au projet où je l'ai acquis.
+- Les colonnes heures, image et preuve de PROJET sont supprimées
+  (les preuves sont dans la table PREUVE).
+
+
 ## Diagramme du schéma relationnel
 
 ```mermaid
